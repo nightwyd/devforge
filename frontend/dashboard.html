@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - DevForge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Navbar -->
+    <nav class="bg-gray-800 border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
+                DevForge
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="text-sm">
+                    <span class="text-gray-400">Credits:</span>
+                    <span id="credits" class="text-blue-400 font-bold">0</span>
+                </div>
+                <button onclick="window.location.href='/buy-credits'" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-semibold transition">
+                    Buy Credits
+                </button>
+                <button onclick="logout()" class="text-gray-400 hover:text-white transition">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Tabs -->
+        <div class="flex gap-4 mb-8 border-b border-gray-800">
+            <button onclick="showTab('new-test')" id="tab-new-test" class="px-6 py-3 font-semibold border-b-2 border-blue-500 text-blue-500">
+                New Test
+            </button>
+            <button onclick="showTab('my-tests')" id="tab-my-tests" class="px-6 py-3 font-semibold border-b-2 border-transparent text-gray-400 hover:text-white transition">
+                My Tests
+            </button>
+        </div>
+
+        <!-- New Test Tab -->
+        <div id="content-new-test" class="tab-content">
+            <div class="max-w-3xl">
+                <h1 class="text-4xl font-bold mb-2">Create New Load Test</h1>
+                <p class="text-gray-400 mb-8">Submit your Roblox game and we'll stress test it for you</p>
+
+                <!-- Free Trial Banner -->
+                <div class="bg-gradient-to-r from-green-600 to-blue-600 p-6 rounded-xl mb-8">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">🎉 Free Trial Available!</h3>
+                            <p class="text-gray-100">Get 1 free test with 5 bots (30 min) - no credit card required</p>
+                        </div>
+                        <button onclick="useFreeTest()" class="px-6 py-3 bg-white text-blue-600 hover:bg-gray-100 rounded-lg font-semibold transition">
+                            Use Free Test
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Test Configuration Form -->
+                <form id="test-form" class="space-y-6">
+                    <!-- Place ID -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Roblox Place ID *</label>
+                        <input 
+                            type="text" 
+                            id="place-id" 
+                            placeholder="e.g. 1234567890"
+                            class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:border-blue-500 focus:outline-none"
+                            required
+                        />
+                        <p class="text-sm text-gray-400 mt-2">Find this in your game's URL or Studio settings</p>
+                    </div>
+
+                    <!-- Bot Count -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Number of Bots</label>
+                        <div class="grid grid-cols-4 gap-4">
+                            <button type="button" onclick="selectBotCount(5)" class="bot-count-btn px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg hover:border-blue-500 transition">
+                                5 Bots<br/><span class="text-sm text-gray-400">Free</span>
+                            </button>
+                            <button type="button" onclick="selectBotCount(10)" class="bot-count-btn px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg hover:border-blue-500 transition">
+                                10 Bots<br/><span class="text-sm text-blue-400">5 credits</span>
+                            </button>
+                            <button type="button" onclick="selectBotCount(50)" class="bot-count-btn px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg hover:border-blue-500 transition">
+                                50 Bots<br/><span class="text-sm text-blue-400">20 credits</span>
+                            </button>
+                            <button type="button" onclick="selectBotCount(100)" class="bot-count-btn px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg hover:border-blue-500 transition">
+                                100 Bots<br/><span class="text-sm text-blue-400">50 credits</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Duration -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Test Duration</label>
+                        <select id="duration" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:border-blue-500 focus:outline-none">
+                            <option value="30">30 minutes</option>
+                            <option value="60">60 minutes (+10 credits)</option>
+                        </select>
+                    </div>
+
+                    <!-- Test Type -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Test Type</label>
+                        <div class="space-y-3">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" name="test-type" value="performance" checked class="mt-1">
+                                <div>
+                                    <div class="font-semibold">Performance Testing</div>
+                                    <div class="text-sm text-gray-400">Monitor FPS, ping, memory usage, and server lag</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" name="test-type" value="security" class="mt-1">
+                                <div>
+                                    <div class="font-semibold">Security Scan (+5 credits)</div>
+                                    <div class="text-sm text-gray-400">Test for exploit vulnerabilities and suspicious behavior</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" name="test-type" value="mobile" class="mt-1">
+                                <div>
+                                    <div class="font-semibold">Mobile Emulation</div>
+                                    <div class="text-sm text-gray-400">Simulate low-end mobile device performance</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Cost Summary -->
+                    <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                        <h3 class="font-semibold mb-4">Cost Breakdown</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Bot count:</span>
+                                <span id="cost-bots">0 credits</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Duration:</span>
+                                <span id="cost-duration">0 credits</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Add-ons:</span>
+                                <span id="cost-addons">0 credits</span>
+                            </div>
+                            <div class="border-t border-gray-700 pt-2 mt-2 flex justify-between font-bold text-lg">
+                                <span>Total:</span>
+                                <span id="cost-total" class="text-blue-400">0 credits</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full py-4 bg-blue-600 hover:bg-blue-700 rounded-lg font-bold text-lg transition transform hover:scale-105">
+                        Start Load Test →
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- My Tests Tab -->
+        <div id="content-my-tests" class="tab-content hidden">
+            <h1 class="text-4xl font-bold mb-8">My Tests</h1>
+            
+            <!-- Test List -->
+            <div id="tests-list" class="space-y-4">
+                <!-- Example Test Card -->
+                <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold">Test #12345</h3>
+                            <p class="text-gray-400 text-sm">Place ID: 1234567890</p>
+                        </div>
+                        <span class="px-3 py-1 bg-green-600 text-white text-sm font-semibold rounded-full">
+                            Completed
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 text-sm">
+                        <div>
+                            <div class="text-gray-400">Bots</div>
+                            <div class="font-semibold">50</div>
+                        </div>
+                        <div>
+                            <div class="text-gray-400">Duration</div>
+                            <div class="font-semibold">30 min</div>
+                        </div>
+                        <div>
+                            <div class="text-gray-400">Avg FPS</div>
+                            <div class="font-semibold text-green-400">58</div>
+                        </div>
+                        <div>
+                            <div class="text-gray-400">Crashes</div>
+                            <div class="font-semibold text-red-400">2</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="viewReport('12345')" class="flex-1 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition">
+                            View Report
+                        </button>
+                        <button onclick="downloadReport('12345')" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg font-semibold transition">
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="text-center py-16 text-gray-400">
+                    <div class="text-6xl mb-4">📊</div>
+                    <p class="text-xl">No tests yet</p>
+                    <p class="text-sm mb-6">Start your first test to see results here</p>
+                    <button onclick="showTab('new-test')" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition">
+                        Create Test
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedBots = 5;
+        let selectedDuration = 30;
+        let userCredits = 5; // Example, would come from API
+
+        // Initialize
+        document.getElementById('credits').textContent = userCredits;
+
+        // Tab switching
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.querySelectorAll('[id^="tab-"]').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-500');
+                btn.classList.add('border-transparent', 'text-gray-400');
+            });
+            
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`).classList.add('border-blue-500', 'text-blue-500');
+            document.getElementById(`tab-${tabName}`).classList.remove('border-transparent', 'text-gray-400');
+        }
+
+        // Bot count selection
+        function selectBotCount(count) {
+            selectedBots = count;
+            document.querySelectorAll('.bot-count-btn').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'bg-blue-600/20');
+            });
+            event.target.closest('.bot-count-btn').classList.add('border-blue-500', 'bg-blue-600/20');
+            updateCost();
+        }
+
+        // Update cost calculation
+        function updateCost() {
+            const duration = parseInt(document.getElementById('duration').value);
+            const securityChecked = document.querySelector('input[value="security"]').checked;
+            
+            let botCost = 0;
+            if (selectedBots === 10) botCost = 5;
+            if (selectedBots === 50) botCost = 20;
+            if (selectedBots === 100) botCost = 50;
+            
+            let durationCost = duration === 60 ? 10 : 0;
+            let addonCost = securityChecked ? 5 : 0;
+            
+            document.getElementById('cost-bots').textContent = `${botCost} credits`;
+            document.getElementById('cost-duration').textContent = `${durationCost} credits`;
+            document.getElementById('cost-addons').textContent = `${addonCost} credits`;
+            document.getElementById('cost-total').textContent = `${botCost + durationCost + addonCost} credits`;
+        }
+
+        // Duration change
+        document.getElementById('duration').addEventListener('change', updateCost);
+        document.querySelectorAll('input[name="test-type"]').forEach(input => {
+            input.addEventListener('change', updateCost);
+        });
+
+        // Use free test
+        function useFreeTest() {
+            selectBotCount(5);
+            document.getElementById('duration').value = '30';
+            document.querySelector('input[value="security"]').checked = false;
+            updateCost();
+            alert('Free test activated! Fill in your Place ID and submit.');
+        }
+
+        // Form submission
+        document.getElementById('test-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const placeId = document.getElementById('place-id').value;
+            const testTypes = Array.from(document.querySelectorAll('input[name="test-type"]:checked'))
+                .map(input => input.value);
+            
+            const testData = {
+                placeId,
+                botCount: selectedBots,
+                duration: selectedDuration,
+                testTypes
+            };
+            
+            // Show loading state
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.textContent = 'Starting Test...';
+            submitBtn.disabled = true;
+            
+            try {
+                // API call would go here
+                const response = await fetch('/api/tests/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testData)
+                });
+                
+                if (response.ok) {
+                    alert('Test started! Check "My Tests" tab to monitor progress.');
+                    showTab('my-tests');
+                } else {
+                    alert('Error starting test. Please try again.');
+                }
+            } catch (error) {
+                alert('Network error. Please check your connection.');
+            } finally {
+                submitBtn.textContent = 'Start Load Test →';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // View report
+        function viewReport(testId) {
+            window.location.href = `/report/${testId}`;
+        }
+
+        // Download report
+        function downloadReport(testId) {
+            window.location.href = `/api/reports/${testId}/download`;
+        }
+
+        // Logout
+        function logout() {
+            window.location.href = '/logout';
+        }
+
+        // Initialize cost
+        updateCost();
+    </script>
+</body>
+</html>

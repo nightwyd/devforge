@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevForge — Break your game before players do</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-black text-gray-100 font-sans antialiased">
+    <!-- Nav -->
+    <nav class="fixed w-full bg-black/50 backdrop-blur-xl border-b border-gray-800 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                <span class="font-mono text-sm font-medium">devforge</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#pricing" class="text-sm text-gray-400 hover:text-white transition">Pricing</a>
+                <button onclick="window.location.href='/dashboard'" class="text-sm px-4 py-1.5 bg-white text-black font-medium rounded hover:bg-gray-200 transition">
+                    Start testing
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-block px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full text-green-500 text-xs font-mono mb-6">
+                        $ npm install peace-of-mind
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6">
+                        Break your game<br/>
+                        <span class="text-gray-500">before players do</span>
+                    </h1>
+                    <p class="text-lg text-gray-400 mb-8 leading-relaxed">
+                        Automated load testing for Roblox. Find crashes, lag, and memory leaks in minutes. No setup required.
+                    </p>
+                    <div class="flex gap-4">
+                        <button onclick="window.location.href='/dashboard'" class="px-6 py-3 bg-white text-black font-medium rounded hover:bg-gray-200 transition">
+                            Start free test
+                        </button>
+                        <button class="px-6 py-3 border border-gray-700 text-gray-300 font-medium rounded hover:border-gray-600 hover:text-white transition">
+                            View demo
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4">1 free test • No credit card • Takes 2 minutes</p>
+                </div>
+                
+                <!-- Terminal Output -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg p-6 font-mono text-sm">
+                    <div class="flex items-center gap-2 mb-4 pb-3 border-b border-gray-800">
+                        <div class="flex gap-1.5">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <span class="text-gray-500">devforge test #12453</span>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <div><span class="text-gray-600">$</span> <span class="text-green-400">Starting test...</span></div>
+                        <div><span class="text-gray-600">→</span> <span class="text-gray-400">Place ID: 1234567890</span></div>
+                        <div><span class="text-gray-600">→</span> <span class="text-gray-400">Bots: 50 | Duration: 30min</span></div>
+                        <div class="h-2"></div>
+                        <div><span class="text-blue-400">✓</span> <span class="text-gray-400">Bots connected</span></div>
+                        <div><span class="text-blue-400">✓</span> <span class="text-gray-400">Metrics collecting</span></div>
+                        <div class="h-2"></div>
+                        <div><span class="text-gray-600">📊</span> <span class="text-gray-400">FPS avg: <span class="text-white">58</span></span></div>
+                        <div><span class="text-gray-600">⚡</span> <span class="text-gray-400">Ping avg: <span class="text-white">65ms</span></span></div>
+                        <div><span class="text-gray-600">💾</span> <span class="text-gray-400">Memory: <span class="text-white">380MB</span></span></div>
+                        <div class="h-2"></div>
+                        <div><span class="text-yellow-400">!</span> <span class="text-yellow-400">Warning: FPS drops detected at 47 players</span></div>
+                        <div><span class="text-red-400">✗</span> <span class="text-red-400">2 clients crashed during test</span></div>
+                        <div class="h-2"></div>
+                        <div><span class="text-green-400">✓</span> <span class="text-green-400">Test complete | Report ready</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Test -->
+    <section class="py-24 px-6 bg-gray-950">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12">What breaks</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="border-l border-gray-800 pl-6">
+                    <h3 class="text-lg font-semibold mb-3">Performance</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>FPS drops under load</li>
+                        <li>Server tick lag</li>
+                        <li>Memory leaks</li>
+                        <li>Mobile device stuttering</li>
+                    </ul>
+                </div>
+                <div class="border-l border-gray-800 pl-6">
+                    <h3 class="text-lg font-semibold mb-3">Scalability</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Player count limits</li>
+                        <li>Server crashes</li>
+                        <li>Network bottlenecks</li>
+                        <li>Database overload</li>
+                    </ul>
+                </div>
+                <div class="border-l border-gray-800 pl-6">
+                    <h3 class="text-lg font-semibold mb-3">Security</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Exploit vulnerabilities</li>
+                        <li>RemoteEvent spam</li>
+                        <li>Client manipulation</li>
+                        <li>Data validation gaps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-3">Pricing</h2>
+            <p class="text-gray-400 mb-12">Pay per test. No subscriptions.</p>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="border border-gray-800 rounded-lg p-6 hover:border-gray-700 transition">
+                    <div class="text-sm text-gray-500 mb-2">Starter</div>
+                    <div class="text-4xl font-bold mb-6">$5<span class="text-base text-gray-500 font-normal">/test</span></div>
+                    <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                        <li>10 bots</li>
+                        <li>30 minutes</li>
+                        <li>Basic metrics</li>
+                        <li>PDF report</li>
+                    </ul>
+                    <button onclick="window.location.href='/dashboard?plan=starter'" class="w-full py-2 border border-gray-800 text-gray-300 rounded hover:bg-gray-900 hover:text-white transition">
+                        Get started
+                    </button>
+                </div>
+
+                <div class="border border-white rounded-lg p-6 relative">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-white text-black text-xs font-medium px-3 py-1 rounded-full">
+                        Most popular
+                    </div>
+                    <div class="text-sm text-gray-500 mb-2">Pro</div>
+                    <div class="text-4xl font-bold mb-6">$20<span class="text-base text-gray-500 font-normal">/test</span></div>
+                    <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                        <li>50 bots</li>
+                        <li>30 minutes</li>
+                        <li>Advanced metrics</li>
+                        <li>PDF + JSON</li>
+                        <li>Exploit testing</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <button onclick="window.location.href='/dashboard?plan=pro'" class="w-full py-2 bg-white text-black rounded hover:bg-gray-200 font-medium transition">
+                        Get started
+                    </button>
+                </div>
+
+                <div class="border border-gray-800 rounded-lg p-6 hover:border-gray-700 transition">
+                    <div class="text-sm text-gray-500 mb-2">Enterprise</div>
+                    <div class="text-4xl font-bold mb-6">$50<span class="text-base text-gray-500 font-normal">/test</span></div>
+                    <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                        <li>100 bots</li>
+                        <li>60 minutes</li>
+                        <li>Full metrics suite</li>
+                        <li>All formats</li>
+                        <li>Security scan</li>
+                        <li>Custom scenarios</li>
+                        <li>Discord alerts</li>
+                    </ul>
+                    <button onclick="window.location.href='/dashboard?plan=enterprise'" class="w-full py-2 border border-gray-800 text-gray-300 rounded hover:bg-gray-900 hover:text-white transition">
+                        Get started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 px-6 border-t border-gray-900">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-4">Start testing today</h2>
+            <p class="text-gray-400 mb-8">1 free test. No credit card required.</p>
+            <button onclick="window.location.href='/dashboard'" class="px-8 py-3 bg-white text-black font-medium rounded hover:bg-gray-200 transition">
+                Start free test
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span class="font-mono text-sm">devforge</span>
+                </div>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="/terms" class="hover:text-white transition">Terms</a>
+                    <a href="/privacy" class="hover:text-white transition">Privacy</a>
+                    <a href="/cdn-cgi/l/email-protection#1c74755c78796a7a736e7b79327573" class="hover:text-white transition">Contact</a>
+                </div>
+            </div>
+            <div class="text-center text-xs text-gray-600 mt-8">
+                Not affiliated with Roblox Corporation
+            </div>
+        </div>
+    </footer>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    
+    .font-mono {
+        font-family: 'IBM Plex Mono', 'Menlo', 'Monaco', monosp
