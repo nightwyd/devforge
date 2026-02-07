@@ -6,7 +6,7 @@ import { Database } from "../server";
 const Router = Express.Router();
 const JWTSecret = process.env.JWT_SECRET || "dev-secret-change-in-production";
 const StripeClient = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
-    apiVersion: "2023-10-16",
+    apiVersion: "2023-08-16",
 });
 
 // <- Credit Packages ->
